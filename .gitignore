@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+out/
+dist/
+build/
+release/
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
+.docz/
+.cache/
+
+# Environment variables (sensitive data)
+.env
+.env.*
+
+# Editor folders
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+src/renderer/overlay.html.tmp
+recording_*.webm
+hotkey_recording_*.webm
