@@ -1,7 +1,8 @@
 {
   "name": "openvoice",
   "version": "1.0.0",
-  "description": "Audio/Video to Text Transcription Tool",
+  "author": "feizy",
+  "description": "Powerful Audio/Video to Text Transcription Tool",
   "main": "./out/main/index.js",
   "scripts": {
     "dev": "electron-vite dev",
@@ -44,13 +45,27 @@
       "output": "dist"
     },
     "files": [
-      "out/**/*"
+      "out/**/*",
+      "src/renderer/overlay.html"
+    ],
+    "asarUnpack": [
+      "node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe",
+      "node_modules/@ffmpeg-installer/darwin-x64/ffmpeg",
+      "node_modules/@ffmpeg-installer/darwin-arm64/ffmpeg",
+      "node_modules/@ffmpeg-installer/linux-x64/ffmpeg"
     ],
     "win": {
       "target": [
         "nsis"
       ],
       "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
     },
     "mac": {
       "target": [

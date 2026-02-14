@@ -1,14 +1,31 @@
+import { app } from 'electron'
 import path from 'path'
 import os from 'os'
 import fs from 'fs'
 import ffmpeg from 'fluent-ffmpeg'
 
 // 设置 ffmpeg 路径
+function getExecutablePath(p: string): string {
+    // 处理生产环境中 asar 打包的问题
+    if (app.isPackaged) {
+        return p.replace('app.asar', 'app.asar.unpacked')
+    }
+    return p
+}
+
 try {
-    const ffmpegPath = require('@ffmpeg-installer/ffmpeg').path
+    const ffmpegPkg = require('@ffmpeg-installer/ffmpeg')
+    const ffmpegPath = getExecutablePath(ffmpegPkg.path)
     ffmpeg.setFfmpegPath(ffmpegPath)
-} catch {
-    console.warn('FFmpeg not found, video extraction may not work')
+
+    // ffprobe 通常也需要设置，部分平台 ffmpeg-installer 可能包含 ffprobe
+    // 如果没有，可以尝试从相同目录寻找
+    const ffprobePath = ffmpegPath.replace(/ffmpeg(\.exe)?$/, 'ffprobe$1')
+    if (fs.existsSync(ffprobePath)) {
+        ffmpeg.setFfprobePath(ffprobePath)
+    }
+} catch (err) {
+    console.warn('FFmpeg setup failed:', err)
 }
 
 /**

@@ -73,9 +73,14 @@ function createOverlayWindow(): BrowserWindow {
 
     // 加载 overlay HTML
     if (process.env.ELECTRON_RENDERER_URL) {
+        // 开发模式：从 dev server 加载
         overlay.loadURL(`${process.env.ELECTRON_RENDERER_URL}/overlay.html`)
     } else {
-        overlay.loadFile(path.join(__dirname, '../renderer/overlay.html'))
+        // 生产模式：从打包后的资源目录加载
+        const overlayPath = app.isPackaged
+            ? path.join(process.resourcesPath, 'app.asar', 'src/renderer/overlay.html')
+            : path.join(__dirname, '../renderer/overlay.html')
+        overlay.loadFile(overlayPath)
     }
 
     return overlay
